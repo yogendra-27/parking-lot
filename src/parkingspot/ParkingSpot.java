@@ -16,15 +16,15 @@ public class ParkingSpot {
         this.occupied = false;
     }
 
-    public boolean canAccommodate(Vehicle incomingVehicle) {
+    public synchronized boolean canAccommodate(Vehicle incomingVehicle) {
         return !occupied &&  incomingVehicle.getVehicleType() == supportedVehicleType;
     }
 
-    public void assignVehicle(Vehicle incomingVehicle){
+    public  synchronized void  assignVehicle(Vehicle incomingVehicle){
         this.occupyingVehicle = incomingVehicle;
         this.occupied = true;
     }
-    public void releaseSpot() {
+    public synchronized void releaseSpot() {
         this.occupyingVehicle = null;
         this.occupied = false;
     }

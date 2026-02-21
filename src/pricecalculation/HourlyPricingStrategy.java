@@ -6,8 +6,9 @@ import ticket.Ticket;
 import java.time.Duration;
 import java.time.LocalDateTime;
 
-public class PriceCalculation {
-    public double calculatePrice(Ticket ticket){
+public class HourlyPricingStrategy implements PricingStrategy {
+    @Override
+    public double calculate(Ticket ticket){
         long minutes  = Duration.between(ticket.getEntryTime(), LocalDateTime.now()).toMinutes();
         long hours = (long) Math.ceil(minutes/60.0);
         if(hours<1){
@@ -29,4 +30,5 @@ public class PriceCalculation {
         }
         return hours*rate;
     }
+
 }

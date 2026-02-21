@@ -2,7 +2,8 @@ package parkinglot;
 
 import parkingfloor.ParkingFloor;
 import parkingspot.ParkingSpot;
-import pricecalculation.PriceCalculation;
+import pricecalculation.HourlyPricingStrategy;
+import pricecalculation.PricingStrategy;
 import ticket.Ticket;
 import vehicle.Vehicle;
 
@@ -14,12 +15,12 @@ import java.util.UUID;
 public class ParkingLot {
     private List<ParkingFloor> parkingFloors;
     private Map<String, Ticket> activeTickets;
-    private PriceCalculation priceCalculation;
+    private PricingStrategy priceCalculation;
 
     public ParkingLot(List<ParkingFloor> parkingFloors) {
         this.parkingFloors = parkingFloors;
         this.activeTickets = new HashMap<>();
-        this.priceCalculation = new PriceCalculation();
+        this.priceCalculation = new HourlyPricingStrategy();
     }
 
     public Ticket parkVehicle(Vehicle incomingVehicle){
@@ -40,7 +41,7 @@ public class ParkingLot {
         if(ticket==null){
             throw new RuntimeException("Invalid Ticket");
         }
-        double fare  = priceCalculation.calculatePrice(ticket);
+        double fare  = priceCalculation.calculate(ticket);
         ticket.getAllocatedSpot().releaseSpot();
         System.out.println("Vehicle is unparked : "+fare);
         return  fare;
