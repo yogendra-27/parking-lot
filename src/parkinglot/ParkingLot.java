@@ -6,21 +6,30 @@ import pricecalculation.HourlyPricingStrategy;
 import pricecalculation.PricingStrategy;
 import ticket.Ticket;
 import vehicle.Vehicle;
+import vehicle.VehicleType;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class ParkingLot {
     private List<ParkingFloor> parkingFloors;
-    private Map<String, Ticket> activeTickets;
-    private PricingStrategy priceCalculation;
+    private Map<String, Ticket> activeTickets = new ConcurrentHashMap<>();
+    private PricingStrategy priceCalculation = new HourlyPricingStrategy();
+    private final Map<VehicleType, Integer> availableSlotCount = new ConcurrentHashMap<>();
 
     public ParkingLot(List<ParkingFloor> parkingFloors) {
         this.parkingFloors = parkingFloors;
-        this.activeTickets = new HashMap<>();
-        this.priceCalculation = new HourlyPricingStrategy();
+
+
+        for (ParkingFloor floor : parkingFloors) {
+            for (VehicleType type : VehicleType.values()) {
+                int count = (int) floor.getAvailableSpotCount(type);
+                availableSlotCount.merge(type, count, Integer::sum);
+            }
+        }
     }
 
     public Ticket parkVehicle(Vehicle incomingVehicle){

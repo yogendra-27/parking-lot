@@ -23,6 +23,13 @@ public class ParkingFloor {
     public Map<VehicleType, Long> getVacantSpotCountByType(){
         return parkingSpots.stream().filter(spot -> !spot.isOccupied()).collect(Collectors.groupingBy(ParkingSpot::getSupportedVehicleType,Collectors.counting()));
     }
+
+    public long getAvailableSpotCount(VehicleType type) {
+        return parkingSpots.stream()
+                .filter(spot -> !spot.isOccupied())
+                .filter(spot -> spot.getSupportedVehicleType() == type)
+                .count();
+    }
     public int getFloorNumber(){
         return floorNumber;
     }
